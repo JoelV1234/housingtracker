@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏠 Housing Tracker
+
+A Canadian civic platform empowering local residents to track and shape municipal housing policy. Stay informed on who's running for office, what they stand for, who's funding them, and how your community is responding.
+
+## Features
+
+### 👤 Candidate Profiles
+Browse candidates running in your local municipality. View their housing platforms, promised policies, current polling data, conflicts of interest, and full donor breakdowns. Click any candidate to see their complete profile on a dedicated page.
+
+### 📰 Municipal News
+Stay up to date with the latest housing-related news from your municipality — sourced from major Canadian outlets.
+
+### 💰 Money in Politics
+Track donors and lobbying interests influencing housing policy. See who is funding which candidates, from what sector, and how much they've contributed — all in a sortable, transparent table.
+
+### 📊 Track Records
+Evaluate incumbent performance with a scorecard-style layout. See their pro-housing voting rate, vote-by-vote history, and a simple rating based on their housing-related decisions.
+
+### 💬 Community Discourse
+Follow and participate in discussions about local housing developments. See what your neighbours are saying about policy changes, candidates, and community issues.
+
+### 📢 Activism & Events
+Stay updated on protests, town halls, campaigns, rallies, and workshops related to housing policy in your area.
+
+### 🏙️ Municipality Selector
+Switch between Canadian municipalities (Vancouver, Toronto, Calgary, Montréal, Ottawa) to see localized data across all sections.
+
+---
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| [Next.js 16](https://nextjs.org/) | React framework with App Router |
+| [TypeScript](https://www.typescriptlang.org/) | Type-safe development |
+| [Tailwind CSS v4](https://tailwindcss.com/) | Utility-first styling |
+| [React Context](https://react.dev/) | Municipality state management |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+
+- npm
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone <repo-url>
+cd housingtracker
+
+# Install dependencies
+npm install
+
+# Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+housingtracker/
+├── app/                          # Next.js App Router pages
+│   ├── layout.tsx                # Root layout (Header, Footer, providers)
+│   ├── page.tsx                  # Home / dashboard
+│   ├── globals.css               # Design tokens and theme
+│   ├── candidates/
+│   │   ├── page.tsx              # Candidate listing grid
+│   │   └── [id]/
+│   │       └── page.tsx          # Individual candidate profile
+│   ├── news/
+│   │   └── page.tsx              # Municipal news feed
+│   ├── money/
+│   │   └── page.tsx              # Donor & lobbying tracker
+│   ├── track-record/
+│   │   └── page.tsx              # Incumbent voting scorecards
+│   ├── discussions/
+│   │   └── page.tsx              # Community discourse threads
+│   └── events/
+│       └── page.tsx              # Activism & events calendar
+├── components/                   # Shared React components
+│   ├── Header.tsx                # Navigation bar with municipality selector
+│   ├── Footer.tsx                # Site footer
+│   ├── MunicipalityProvider.tsx  # React context for municipality state
+│   └── CandidateCard.tsx         # Candidate summary card
+├── lib/                          # Data layer
+│   ├── types.ts                  # TypeScript interfaces
+│   └── data.ts                   # Mock data and helper functions
+└── public/                       # Static assets
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Design
 
-## Deploy on Vercel
+- **Theme**: Institutional and professional — clean borders, subtle shadows, generous whitespace
+- **Colours**: Canada red (`#D52B1E`), white background, light grey cards (`#dedede`), charcoal text (`#2D2D2D`)
+- **Typography**: Geist Sans — modern, clean system font
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+This project is open source and available for civic use.
